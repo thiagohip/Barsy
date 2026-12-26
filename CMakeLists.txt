@@ -10,16 +10,36 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Network Svg)
 
 add_executable(Barsy WIN32
     src/main.cpp
+    src/api/BrapiClient.h
+    src/api/BrapiClient.cpp
+    src/core/BarsiFilter.h
+    src/core/BarsiFilter.cpp
+    src/core/EnvConfig.h
+    src/core/EnvConfig.cpp
+    src/core/Format.h
+    src/core/MarketDataService.h
+    src/core/MarketDataService.cpp
+    src/core/StockData.h
+    src/gui/LogoProvider.h
+    src/gui/LogoProvider.cpp
     src/gui/MainWindow.h
     src/gui/MainWindow.cpp
+    src/gui/PortfolioPanel.h
+    src/gui/PortfolioPanel.cpp
+    src/gui/StockItemDelegate.h
+    src/gui/StockItemDelegate.cpp
+    src/gui/StockListModel.h
+    src/gui/StockListModel.cpp
+    src/gui/StockListPanel.h
+    src/gui/StockListPanel.cpp
 )
 
 target_include_directories(Barsy PRIVATE src)
-target_link_libraries(Barsy PRIVATE Qt6::Widgets)
+target_link_libraries(Barsy PRIVATE Qt6::Widgets Qt6::Network Qt6::Svg)
 
 if(WIN32)
     get_target_property(QT_QMAKE_EXECUTABLE Qt6::qmake IMPORTED_LOCATION)
